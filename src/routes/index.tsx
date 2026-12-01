@@ -14,7 +14,8 @@ import { Reveal } from "@/components/lp/reveal";
 import { brl, calcularSobra, precoAnualMensal } from "@/lib/finance";
 
 const TITLE = "Viabiliza — Descubra quanto sobra de lucro na sua empresa";
-const DESC = "A Viabiliza transforma seus extratos em DRE e fluxo de caixa com IA. Teste grátis por 15 dias.";
+const TRIAL_DAYS = 7;
+const DESC = `A Viabiliza transforma seus extratos em DRE e fluxo de caixa com IA. Teste grátis por ${TRIAL_DAYS} dias.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CTA_TEXT = "Começar meus 15 dias grátis";
+const CTA_TEXT = `Começar meus ${TRIAL_DAYS} dias grátis`;
 const AVISO = "Cartão necessário. Nada será cobrado durante o teste.";
 
 function Cta({ className = "" }: { className?: string }) {
@@ -109,7 +110,7 @@ function Hero() {
             <p className="mt-6 max-w-xl text-lg font-light text-navy-foreground/85">
               A Viabiliza transforma seus extratos em DRE e fluxo de caixa com IA e mostra para onde o seu dinheiro está indo.
             </p>
-            <p className="mt-4 font-medium">Teste grátis por 15 dias. Depois, planos a partir de R$ 99/mês.</p>
+            <p className="mt-4 font-medium">Teste grátis por {TRIAL_DAYS} dias. Depois, planos a partir de R$ 99/mês.</p>
           </Reveal>
           <Reveal delay={300}>
             <Cta className="mt-8" />
@@ -186,17 +187,53 @@ function PainelDre() {
 }
 
 function Clientes() {
-  const logos = [neico, shopfisio, sambatech, martins, umv];
-  const loop = [...logos, ...logos];
+  const logos = [
+    { name: "Neico", url: neico.url },
+    { name: "Shopfisio", url: shopfisio.url },
+    { name: "Sambatech", url: sambatech.url },
+    { name: "Martins", url: martins.url },
+    { name: "UMV", url: umv.url },
+    { name: "Invest Minas", url: "/logos/invest-minas.png" },
+    { name: "Grupo Elo", url: "/logos/grupo-elo.jpg" },
+    { name: "Senhor Sorriso Odontologia", url: "/logos/senhor-sorriso.png" },
+    { name: "Grupo Avva", url: "/logos/grupo-avva.jpg" },
+    { name: "Grupo TechBiz", url: "/logos/grupo-techbiz.svg" },
+    { name: "V4 Company", url: "/logos/v4-company.png" },
+    { name: "Expandir Franquias", url: "/logos/expandir-franquias.jpg" },
+    { name: "Al Sultan", url: "/logos/al-sultan.png" },
+    { name: "Floresta em Pé", url: "/logos/floresta-em-pe.jpg" },
+    { name: "Wama Diagnóstica", url: "/logos/wama.jpg" },
+    { name: "VDM Acabamentos & Tintas", url: "/logos/vdm.jpg" },
+    { name: "Vida Veda", url: "/logos/vida-veda.webp" },
+  ];
   return (
     <section className="bg-mist py-16">
       <Reveal>
-        <h2 className="px-6 text-center text-2xl font-semibold md:text-3xl">Empresas que já organizam seus números com a Viabiliza</h2>
+        <h2 className="px-6 text-center text-2xl font-semibold md:text-3xl">
+          Empresas que já organizam seus números com a Viabiliza
+        </h2>
       </Reveal>
       <div className="relative mx-auto mt-10 max-w-6xl overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="flex w-max animate-marquee items-center gap-20">
-          {loop.map((l, i) => (
-            <img key={i} src={l.url} alt="Logo de cliente" className="h-12 w-auto object-contain grayscale transition hover:grayscale-0" />
+        <div className="flex w-max animate-marquee [animation-duration:82s] motion-reduce:w-full motion-reduce:animate-none">
+          {[false, true].map((duplicate) => (
+            <div
+              key={String(duplicate)}
+              aria-hidden={duplicate || undefined}
+              className={
+                duplicate
+                  ? "flex shrink-0 items-center gap-20 pr-20 motion-reduce:hidden"
+                  : "flex shrink-0 items-center gap-20 pr-20 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-8 motion-reduce:px-10"
+              }
+            >
+              {logos.map(({ name, url }) => (
+                <img
+                  key={name}
+                  src={url}
+                  alt={duplicate ? "" : name}
+                  className="h-12 w-auto object-contain grayscale transition hover:grayscale-0"
+                />
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -382,7 +419,7 @@ function Planos() {
   return (
     <section id="planos" className="bg-mist py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal><h2 className="mx-auto max-w-3xl text-center text-3xl font-bold md:text-4xl">Descubra quanto sobra. Teste a Viabiliza por 15 dias grátis.</h2></Reveal>
+        <Reveal><h2 className="mx-auto max-w-3xl text-center text-3xl font-bold md:text-4xl">Descubra quanto sobra. Teste a Viabiliza por {TRIAL_DAYS} dias grátis.</h2></Reveal>
         <Reveal delay={100}>
           <div className="mx-auto mt-8 flex w-fit rounded-full bg-card p-1 shadow-card">
             {[["Mensal", false], ["Anual · 2 meses grátis", true]].map(([l, v]) => (
@@ -419,7 +456,7 @@ function Planos() {
 const faqs = [
   ["Preciso entender de finanças?", "Não. A IA organiza os dados e ajuda você a compreender os números da empresa."],
   ["Meus dados ficam seguros?", "Cada empresa só enxerga os próprios dados, com login e permissão por usuário."],
-  ["Quanto tempo dura o teste?", "Você pode testar a Viabiliza gratuitamente por 15 dias."],
+  ["Quanto tempo dura o teste?", `Você pode testar a Viabiliza gratuitamente por ${TRIAL_DAYS} dias.`],
   ["Preciso cadastrar um cartão?", "Sim. O cartão é necessário para começar, mas nada será cobrado durante o teste."],
   ["E se eu cancelar?", "Se cancelar durante o teste, nada é cobrado. Depois, você pode cancelar quando quiser."],
   ["Quanto tempo leva para ver o DRE?", "Assim que você importa os extratos, a IA organiza os números e monta seu DRE."],
